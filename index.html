@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lumen Market — Sample Store (Practice Project)</title>
+<meta name="description" content="Lumen Market is a practice e-commerce storefront built with plain HTML, CSS and JavaScript. Nothing is for sale." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<a class="skip-link" href="#catalog">Skip to products</a>
+
+<div class="practice-banner" role="note">
+  <strong>Practice project.</strong> Lumen Market is a made-up store built for learning. Nothing is for sale and no order is real.
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">◆</span>
+      <span>Lumen Market</span>
+    </a>
+    <button class="cart-button" id="cartButton" type="button"
+            aria-haspopup="dialog" aria-controls="cartDrawer" aria-expanded="false">
+      <svg class="cart-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 16h28l-2 20a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3L10 16z"/><path d="M18 16v-3a6 6 0 0 1 12 0v3"/></svg>
+      <span>Cart</span>
+      <span class="badge" id="cartBadge">0</span>
+      <span class="sr-only">items in cart</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow">Sample storefront</p>
+    <h1>Everyday things, thoughtfully made</h1>
+    <p class="hero-copy">Eight small products across bags, tech, home and apparel, each drawn as a simple line icon. Filter by category, search by name, and try the cart. Everything here is fictional.</p>
+  </section>
+
+  <section class="catalog" id="catalog" aria-labelledby="catalogHeading">
+    <h2 id="catalogHeading" class="sr-only">Products</h2>
+
+    <div class="catalog-controls">
+      <label class="search-field">
+        <span class="sr-only">Search products by name or description</span>
+        <input type="search" id="searchInput" placeholder="Search products…" autocomplete="off" />
+      </label>
+      <div class="filters" id="filters" role="group" aria-label="Filter products by category"></div>
+    </div>
+
+    <p class="results-count" id="resultsCount" aria-live="polite"></p>
+    <div class="product-grid" id="productGrid"></div>
+    <p class="empty-state" id="emptyState" hidden>No products match that search. Try another word or pick a different category.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Lumen Market is a practice project built for learning front-end development. It is not client work, no payments are processed and no products exist.</p>
+  <p class="footer-small">Built with plain HTML, CSS and JavaScript. Cart state stays in your browser only.</p>
+</footer>
+
+<div class="overlay" id="overlay" hidden></div>
+
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true"
+       aria-labelledby="cartTitle" aria-hidden="true">
+  <div class="cart-header">
+    <h2 id="cartTitle">Your cart</h2>
+    <button class="icon-button" id="closeCart" type="button" aria-label="Close cart">✕</button>
+  </div>
+
+  <div class="cart-body" id="cartBody"></div>
+
+  <div class="cart-footer">
+    <dl class="totals">
+      <div><dt>Subtotal</dt><dd id="subtotal">$0.00</dd></div>
+      <div><dt>Shipping</dt><dd>Free</dd></div>
+      <div class="total-row"><dt>Total</dt><dd id="total">$0.00</dd></div>
+    </dl>
+    <button class="primary-button" id="checkoutButton" type="button">Continue to demo checkout</button>
+    <p class="demo-note">Demo checkout only. Please do not enter real card details.</p>
+  </div>
+</aside>
+
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true"
+     aria-labelledby="checkoutTitle" aria-hidden="true" hidden>
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="checkoutTitle">Demo checkout</h2>
+      <button class="icon-button" id="closeCheckout" type="button" aria-label="Close checkout">✕</button>
+    </div>
+
+    <div class="warning-box" role="note">
+      <strong>Do not use real information.</strong> This form submits nowhere. Use made-up details, and never type a real card number, expiry or CVC.
+    </div>
+
+    <form id="checkoutForm" novalidate>
+      <label class="field">
+        <span>Full name</span>
+        <input name="name" type="text" autocomplete="off" placeholder="Sample Name" required />
+      </label>
+      <label class="field">
+        <span>Address</span>
+        <input name="address" type="text" autocomplete="off" placeholder="1 Example Street" required />
+      </label>
+      <label class="field">
+        <span>Card number</span>
+        <input name="card" type="text" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" required />
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>Expiry</span>
+          <input name="expiry" type="text" autocomplete="off" placeholder="12/30" required />
+        </label>
+        <label class="field">
+          <span>CVC</span>
+          <input name="cvc" type="text" inputmode="numeric" autocomplete="off" placeholder="123" required />
+        </label>
+      </div>
+      <p class="form-error" id="formError" role="alert" hidden>Please fill in every field. Remember: fake details only.</p>
+      <button class="primary-button" type="submit">Place demo order</button>
+    </form>
+
+    <div class="confirmation" id="confirmation" hidden>
+      <p class="confirm-mark" aria-hidden="true">✓</p>
+      <h3>Demo order confirmed</h3>
+      <p id="confirmText">Order #LM-0000 has been "placed". No payment was taken, nothing will ship and no data left this page.</p>
+      <button class="secondary-button" id="startOver" type="button">Close and clear cart</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
